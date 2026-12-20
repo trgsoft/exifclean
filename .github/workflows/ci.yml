@@ -1,0 +1,24 @@
+name: exifclean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run zero-dependency unittest suite
+        run: python -m unittest discover -s tests -v
+      - name: Smoke-test CLI help and version
+        run: |
+          python exifclean.py --version
+          python exifclean.py --help
